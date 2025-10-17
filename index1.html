@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WRITTERS — Full Site</title>
+  <meta name="description" content="Full-featured website for WRITTERS with About, Gallery, Products, Auth, FAQ, Booking & Payment simulation, WhatsApp button, and Light/Dark mode." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0f172a;--card:#0b1220;--muted:#94a3b8;--accent:#06b6d4;--glass: rgba(255,255,255,0.03);--radius:12px;color-scheme: dark; font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, 'Helvetica Neue', Arial;}
+    [data-theme="light"]{ --bg:#f8fafc; --card:#ffffff; --muted:#4b5563; --accent:#0ea5a0; color:#0b1220 }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg) 0%, #071827 60%);color:inherit}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#021022}
+    nav a{margin-left:16px;font-weight:600;color:var(--muted)}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:center;padding:18px 0}
+    .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+    h1{margin:0 0 8px;font-size:28px}
+    p.lead{color:var(--muted);margin:0 0 12px;line-height:1.5}
+    .cta{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);font-weight:700;color:#021022}
+    .features{display:flex;gap:12px;margin-top:12px}
+    .feature{flex:1;background:var(--glass);padding:12px;border-radius:10px}
+    .muted{color:var(--muted)}
+    @media (max-width:980px){.hero{grid-template-columns:1fr}.logo{width:44px;height:44px}.nav-collapse{display:none}}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+    .thumb{border-radius:10px;overflow:hidden;cursor:pointer}
+    .thumb img{width:100%;height:140px;object-fit:cover;display:block}
+    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .product{background:var(--glass);padding:12px;border-radius:10px}
+    .price{font-weight:700}
+    .whatsapp{position:fixed;right:18px;bottom:18px;background:#25D366;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(2,6,23,0.4);z-index:60}
+    .faq-item{background:var(--glass);padding:12px;border-radius:8px;margin-bottom:8px}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:flex;align-items:center;justify-content:center;z-index:80}
+    .modal{background:var(--card);padding:18px;border-radius:12px;min-width:320px}
+    .toggle{display:inline-flex;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:var(--glass)}
+    footer{margin-top:30px;padding:18px 0;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+    input,textarea,select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px;border-radius:8px;color:inherit}
+    button{cursor:pointer}
+    [data-theme="light"] .card, [data-theme="light"] .modal{box-shadow:0 6px 20px rgba(2,6,23,0.04)}
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="container">
+    <div class="brand">
+      <div class="logo">W</div>
+      <div>
+        <div id="siteName" style="font-weight:700">WRITTERS</div>
+        <div class="muted" id="siteTag" style="font-size:13px">Creating Stories, Crafting Dreams</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#products">Products</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+      <span class="nav-collapse">
+        <button onclick="openLogin()" style="margin-left:12px;padding:8px 10px;border-radius:8px;background:var(--accent);color:#021022;border:0">Login / Signup</button>
+      </span>
+      <span style="margin-left:12px" class="toggle">
+        <label style="font-size:13px">Light</label>
+        <input id="themeToggle" type="checkbox" aria-label="Toggle theme" />
+      </span>
+    </nav>
+  </header>
+
+  <main class="container" id="home">
+    <section class="hero">
+      <div>
+        <div class="card">
+          <h1 id="heroTitle">Clean, modern site for WRITTERS</h1>
+          <p class="lead" id="heroLead">High-quality content creation, storytelling, and publishing services. Explore our products and services below.</p>
+          <div style="display:flex;gap:10px;margin-top:12px">
+            <a class="cta" href="#contact">Contact</a>
+            <button class="cta" onclick="scrollToSection('products')" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:inherit">View Products</button>
+          </div>
+
+          <div class="features" style="margin-top:14px">
+            <div class="feature"><strong>Gallery</strong><p class="muted">Showcase work and creations.</p></div>
+            <div class="feature"><strong>WhatsApp</strong><p class="muted">Direct messaging for inquiries.</p></div>
+            <div class="feature"><strong>Booking</strong><p class="muted">Book services or products online.</p></div>
+          </div>
+        </div>
+
+        <section id="about" style="margin-top:18px">
+          <div class="card">
+            <h2>About Us</h2>
+            <p class="muted" id="aboutText">WRITTERS is dedicated to creating compelling stories and delivering quality content to our clients. Every project is crafted with care and creativity.</p>
+          </div>
+        </section>
+
+        <section id="products" style="margin-top:18px">
+          <div class="card">
+            <h2>Products / Services</h2>
+            <div class="products" id="productList" style="margin-top:12px"></div>
+          </div>
+        </section>
+
+        <section id="faq" style="margin-top:18px">
+          <div class="card">
+            <h2>FAQ</h2>
+            <div id="faqList" style="margin-top:10px"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <aside>
+        <div class="card" id="contact">
+          <h3>Contact & Booking</h3>
+          <p class="muted">Fill form for quotes or booking. Booking triggers a simulated payment flow.</p>
+
+          <form id="contactForm">
+            <label for="cname">Name</label>
+            <input id="cname" type="text" placeholder="Your name" required />
+            <label for="cemail">Email</label>
+            <input id="cemail" type="email" placeholder="you@example.com" required />
+            <label for="cservice">Select Product / Service</label>
+            <select id="cservice"></select>
+            <label for="cdate">Preferred Date</label>
+            <input id="cdate" type="date" />
+            <label for="cmessage">Message</label>
+            <textarea id="cmessage" placeholder="Details..." required></textarea>
+
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px">
+              <div class="muted" style="font-size:13px">Or email: <a href="mailto:sportsguru532@gmail.com">sportsguru532@gmail.com</a></div>
+              <div style="display:flex;gap:8px">
+                <button type="button" onclick="simulatePayment()" style="padding:8px 10px;border-radius:8px;border:0;background:var(--accent);font-weight:700;color:#021022">Book & Pay</button>
+                <button type="submit" style="padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent">Send</button>
+              </div>
+            </div>
+            <div id="formMsg" class="muted" style="margin-top:8px;font-size:13px"></div>
+          </form>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.03);margin:12px 0" />
+          <div class="muted">Address</div>
+          <div style="font-weight:600">Maharashtra</div>
+          <div class="muted" style="margin-top:6px">Phone: <a href="tel:+917400304921">7400304921</a></div>
+        </div>
+      </aside>
+
+    </section>
+
+    <section id="gallery" style="margin-top:18px">
+      <div class="card">
+        <h2>Gallery</h2>
+        <div class="grid" id="galleryGrid" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div>
+          <div style="font-weight:700" id="footerName">WRITTERS</div>
+          <div class="muted">© <span id="year"></span> — All rights reserved</div>
+        </div>
+        <div class="muted">Made with ❤️ • Single-file demo</div>
+      </div>
+    </footer>
+  </main>
+
+  <a class="whatsapp" id="whbtn" href="https://wa.me/917400304921?text=Hi%20WRITTERS!%20I%20want%20to%20know%20about%20your%20services." title="Chat on WhatsApp" target="_blank" rel="noopener noreferrer">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M20.52 3.48A11.92 11.92 0 0012 .5C6.21.5 1.5 5.21 1.5 11c0 1.93.5 3.77 1.43 5.39L.5 23.5l7.32-2.03A11.45 11.45 0 0012 22.5c5.79 0 10.5-4.71 10.5-10.5 0-2.82-1.1-5.44-3-7.02zM12 20.5c-1.2 0-2.38-.27-3.44-.8l-.25-.13-4.37 1.21 1.17-3.88-.16-.28A8.5 8.5 0 013.5 11c0-4.69 3.81-8.5 8.5-8.5s8.5 3.81 8.5 8.5-3.81 8.5-8.5 8.5z"/></svg>
+  </a>
+
+  <script>
+    // Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('change', ()=>{
+      document.body.dataset.theme = themeToggle.checked ? 'light' : 'dark';
+    });
+
+    // Populate current year
+    document.getElementById('year').innerText = new Date().getFullYear();
+
+    // Dummy Products
+    const products = [
+      {name:'Story Writing',price:'₹5000'},
+      {name:'Editing Services',price:'₹3000'},
+      {name:'Publishing Guidance',price:'₹7000'}
+    ];
+    const productList = document.getElementById('productList');
+    const cservice = document.getElementById('cservice');
+    products.forEach(p=>{
+      const div = document.createElement('div'); div.className='product';
+      div.innerHTML=`<strong>${p.name}</strong><div class='price'>${p.price}</div>`;
+      productList.appendChild(div);
+      const opt = document.createElement('option'); opt.value=p.name; opt.innerText=p.name;
+      cservice.appendChild(opt);
+    });
+
+    // Dummy Gallery
+    const gallery = document.getElementById('galleryGrid');
+    for(let i=1;i<=6;i++){
+      const div = document.createElement('div'); div.className='thumb';
+      div.innerHTML=`<img src='https://picsum.photos/200/140?random=${i}' alt='Gallery ${i}'/>`;
+      gallery.appendChild(div);
+    }
+
+    // Dummy FAQ
+    const faqs = [
+      {q:'How do I book a service?',a:'Fill the booking form and click Book & Pay.'},
+      {q:'What payment methods are accepted?',a:'Currently via simulated payment demo or WhatsApp/Email contact.'},
+      {q:'Can I customize my order?',a:'Yes, mention your requirements in the message field.'}
+    ];
+    const faqList = document.getElementById('faqList');
+    faqs.forEach(f=>{
+      const div=document.createElement('div'); div.className='faq-item';
+      div.innerHTML=`<strong>${f.q}</strong><p class='muted'>${f.a}</p>`;
+      faqList.appendChild(div);
+    });
+
+    // Scroll helper
+    function scrollToSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+    // Booking form submit
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('formMsg').innerText='Thank you! Your message has been sent.';
+      this.reset();
+    });
+
+    // Simulate payment
+    function simulatePayment(){
+      alert('Payment simulation successful! Booking confirmed.');
+    }
+
+    // Dummy login modal
+    function openLogin(){alert('Login / Signup functionality demo only.');}
+  </script>
+</body>
+</html>
